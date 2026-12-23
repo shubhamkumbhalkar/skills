@@ -1,8 +1,7 @@
-# Shubham Kumbhalkar — Agent Skills
+# Shubham Kumbhalkar: Agent Skills
 
-A small, high-signal collection of Agent Skills for building and reviewing large-scale
-backend systems, distilled from 10+ years shipping distributed systems and applied AI in
-production (systems processing $48B+/yr at 99.99% uptime).
+A small collection of Agent Skills for building and reviewing backend systems. I wrote
+them from 10+ years of building and running distributed systems.
 
 Compatible with Claude Code, Codex, Cursor, and the open [Agent Skills standard](https://agentskills.io).
 
@@ -43,7 +42,7 @@ npx skills add shubhamkumbhalkar/skills --skill distributed-systems-design-revie
 **security**
 | Skill | Use it when |
 |---|---|
-| **evidence-traced-threat-model** | Point an agent at a repo and get a threat model where every finding cites a file and line. |
+| **evidence-traced-threat-model** | Point an agent at a repo and get a threat model where every finding cites a file and line, plus a script that checks the citations against a pinned commit. |
 
 **writing**
 | Skill | Use it when |
