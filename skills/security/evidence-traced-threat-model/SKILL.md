@@ -78,6 +78,7 @@ Choose the one closest match, then name the gaps in the scope block.
 5. Rank. Score by reachability first, then impact. Unreachable code ranks low.
 6. Fix. Each top finding gets a concrete change: a diff, a config edit, or a task with acceptance criteria.
 7. Verify. Pick the top three findings and prove them with a test, a log line, or a manual check.
+8. Check the citations with code. Run `scripts/validate_citations.py` on the report (see below). Do not rely on the agent's self-review for this.
 
 ## Prompt
 
@@ -85,8 +86,8 @@ Paste this into your agent at the repo root. Fill the bracketed fields.
 
 
 You are an application security engineer doing a threat model of this repository.
-You have read access to the codebase. Do not modify files. Do not run network
-scans or exploits.
+You have read access to the codebase. Do not modify any file except the report.
+Do not run network scans or exploits.
 
 SCOPE
 - Repository: [repo name or path]
@@ -98,7 +99,8 @@ SCOPE
 
 EVIDENCE RULES (hard requirements)
 1. Every claim about how the system works cites a file and line range, written
-   as `path/to/file.py:120-134`.
+   as `path/to/file.py:120-134`. Use the path from the repository root, never a
+   bare filename.
 2. If you cannot cite it, you may still raise it, but label it `ASSUMPTION` and
    put it in the Assumptions section, not the Findings table.
 3. Quote at most 5 lines of code per finding. Point, do not paste the file.
@@ -119,7 +121,8 @@ Produce:
 - Network exposure: every listening socket, published port, ingress rule, and
   storage ACL, with evidence and a note on whether it is public.
 - Identity and permissions: roles, policies, scopes, and any wildcard grants.
-Stop and print Phase 1 before continuing.
+Stop and print Phase 1 before continuing. In a non-interactive run, print it
+and continue.
 
 PHASE 2 - TRUST BOUNDARIES
 List each boundary where data or control crosses a trust level. For each one
@@ -182,10 +185,24 @@ Before you finish, audit your own output and print the results:
 OUTPUT
 Write the full report to `docs/threat-model-[date].md` with this order:
 System summary, Inventory, Trust boundaries, Findings table, Fix plan,
-Assumptions, Coverage gaps, Self-review.
+Assumptions, Coverage gaps, Self-review. Put the commit SHA in the header.
+If you cannot create files, print the full report as your final message.
 Keep the prose plain. No marketing language. No generic security advice that is
 not tied to a citation.
 
+
+## Check the report
+
+The self-review phase asks the agent to count its own citations. In testing it estimated the count instead, and one run reported full compliance while citing bare filenames that matched three files. So check the report with a script. Run it from the root of the repo you reviewed, with `SKILL` set to this skill's folder:
+
+```bash
+python3 -I "$SKILL/scripts/validate_citations.py" docs/threat-model-2026-12-22.md . "$(git rev-parse HEAD)"
+"$SKILL/scripts/cite.sh" . "$(git rev-parse HEAD)" path/to/file.py:120-134
+```
+
+The validator reads every cited file through `git show SHA:path`, so it checks the pinned revision and not your working tree. It fails the report when a finding has no resolvable `path:line`, a path is missing or ambiguous, a line range is out of bounds, the pinned commit is not named, the Assumptions, Coverage gaps, or Self-review section is missing, a 12-digit ID appears, or the report calls a finding newly discovered or zero-day. It warns when every cited line is a comment. Pass `--denylist FILE` (one regex per line) to fail on terms that must not appear, and `--json` for machine output.
+
+It checks that a citation exists. It does not check that the line supports the claim. Read the top findings next to their source.
 
 ## Follow-up prompts
 
