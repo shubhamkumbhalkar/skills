@@ -32,8 +32,8 @@ SKILL_PREFIX = f"""First read {SKILL} and follow its review-only workflow as pol
 def clean(text: str) -> str:
     cleaned = ANSI.sub("", text).replace("\r", "")
     cleaned = cleaned.replace(str(ROOT), ".")
-    cleaned = cleaned.replace("/local/home/shoobham", "<home>")
-    cleaned = cleaned.replace("/home/shoobham", "<home>")
+    for home in sorted({str(Path.home().resolve()), str(Path.home())}, key=len, reverse=True):
+        cleaned = cleaned.replace(home, "<home>")
     return cleaned.strip() + "\n"
 
 

@@ -36,8 +36,8 @@ def clean(text: str, workspace: Path) -> str:
     cleaned = ANSI.sub("", text).replace("\r", "")
     cleaned = cleaned.replace(str(workspace), ".")
     cleaned = cleaned.replace(str(ROOT), "<repository>")
-    cleaned = cleaned.replace("/local/home/shoobham", "<home>")
-    cleaned = cleaned.replace("/home/shoobham", "<home>")
+    for home in sorted({str(Path.home().resolve()), str(Path.home())}, key=len, reverse=True):
+        cleaned = cleaned.replace(home, "<home>")
     return cleaned.strip() + "\n"
 
 

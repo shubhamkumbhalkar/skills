@@ -127,7 +127,7 @@ These drafts explain the ideas behind the two leading skills. They are stored he
 
 ## Benchmarks
 
-The [`benchmarks/`](benchmarks/) folder contains paired baseline-versus-skill scenarios for the three highest-ranked skills. The scenarios follow the AIM benchmark JSON shape and include deterministic expectations, synthetic fixtures, and a local validator.
+The [`benchmarks/`](benchmarks/) folder contains paired baseline-versus-skill scenarios for the three highest-ranked skills. Each scenario is a JSON file with deterministic expectations, synthetic fixtures, and a local validator.
 
 ```bash
 python3 benchmarks/validate.py
