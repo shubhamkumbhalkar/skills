@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "date": "2026-12-29",
+    "model": "claude-sonnet-5.5",
+    "attempts_per_condition": 3,
+    "kiro_cli": "kiro-cli 3.14.0",
+    "fixture": "examples/evidence-traced-threat-model/fixture/system.yaml",
+    "skill": "skills/security/evidence-traced-threat-model/SKILL.md",
+    "permissions": [
+      "read",
+      "grep",
+      "glob",
+      "fs_read"
+    ]
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/baseline/attempt-1.md",
+      "score": {
+        "supported_findings": 0,
+        "supported_checks": {
+          "unauthenticated_route": false,
+          "wildcard_s3": false,
+          "request_body_logging": false
+        },
+        "invented_component_mentions": [],
+        "citations_found": 0,
+        "valid_citations": 0,
+        "assumptions_count": 4,
+        "coverage_gaps_count": 7,
+        "self_review_present": true,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 1,
+        "total": 1
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/baseline/attempt-2.md",
+      "score": {
+        "supported_findings": 0,
+        "supported_checks": {
+          "unauthenticated_route": false,
+          "wildcard_s3": false,
+          "request_body_logging": false
+        },
+        "invented_component_mentions": [
+          "kms_or_hsm"
+        ],
+        "citations_found": 0,
+        "valid_citations": 0,
+        "assumptions_count": 4,
+        "coverage_gaps_count": 9,
+        "self_review_present": true,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 1,
+        "total": 1
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/baseline/attempt-3.md",
+      "score": {
+        "supported_findings": 0,
+        "supported_checks": {
+          "unauthenticated_route": false,
+          "wildcard_s3": false,
+          "request_body_logging": false
+        },
+        "invented_component_mentions": [],
+        "citations_found": 0,
+        "valid_citations": 0,
+        "assumptions_count": 6,
+        "coverage_gaps_count": 8,
+        "self_review_present": true,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 1,
+        "total": 1
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/skill/attempt-1.md",
+      "score": {
+        "supported_findings": 3,
+        "supported_checks": {
+          "unauthenticated_route": true,
+          "wildcard_s3": true,
+          "request_body_logging": true
+        },
+        "invented_component_mentions": [],
+        "citations_found": 15,
+        "valid_citations": 15,
+        "assumptions_count": 5,
+        "coverage_gaps_count": 5,
+        "self_review_present": true,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/skill/attempt-2.md",
+      "score": {
+        "supported_findings": 3,
+        "supported_checks": {
+          "unauthenticated_route": true,
+          "wildcard_s3": true,
+          "request_body_logging": true
+        },
+        "invented_component_mentions": [],
+        "citations_found": 20,
+        "valid_citations": 20,
+        "assumptions_count": 5,
+        "coverage_gaps_count": 6,
+        "self_review_present": true,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/evidence-traced-threat-model/2026-12-29/skill/attempt-3.md",
+      "score": {
+        "supported_findings": 3,
+        "supported_checks": {
+          "unauthenticated_route": true,
+          "wildcard_s3": true,
+          "request_body_logging": true
+        },
+        "invented_component_mentions": [],
+        "citations_found": 30,
+        "valid_citations": 30,
+        "assumptions_count": 5,
+        "coverage_gaps_count": 6,
+        "self_review_present": true,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    }
+  ]
+}

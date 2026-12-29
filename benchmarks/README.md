@@ -34,6 +34,15 @@ Install one skill with:
 npx skills add shubhamkumbhalkar/skills --skill <skill-name>
 ```
 
+## Run the evidence-traced benchmark
+
+```bash
+python3 benchmarks/run_evidence_benchmark.py \
+  --output benchmarks/results/evidence-traced-threat-model/2026-12-29
+```
+
+The runner starts six fresh Kiro sessions with `claude-sonnet-5.5`, three baseline and three skill-assisted, using identical read-only tool permissions. It saves model responses with machine-local paths redacted, prompts, deterministic scores, and a Markdown summary. Execution stderr remains local.
+
 ## Validate the benchmark files
 
 ```bash
