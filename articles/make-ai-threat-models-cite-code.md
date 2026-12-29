@@ -102,6 +102,22 @@ I then challenge the top findings. A skeptical pass asks whether the mechanism i
 
 Some findings will disappear. That is a good outcome. A short report with eight defensible findings helps more than a long report with sixty guesses.
 
+## Measured result
+
+On December 29, 2026, I ran three baseline attempts and three skill-assisted
+attempts with `claude-sonnet-5.5`. The baseline averaged 1.0 out of 5. The
+skill-assisted condition scored 5.0 out of 5 in all three attempts.
+
+The deterministic scorer checked three planted findings, resolvable line
+citations, invented component mentions, assumptions, coverage gaps, and a
+self-review. The raw responses and score files are checked into the repository.
+This is one synthetic fixture with one model, so the result measures this
+scenario rather than every repository or model.
+
+- [Benchmark comparison](../benchmarks/results/2026-12-29-comparison.md)
+- [Threat-model benchmark summary](../benchmarks/results/evidence-traced-threat-model/2026-12-29/summary.md)
+- [Five-minute demonstration packet](../demos/evidence-traced-threat-model/README.md)
+
 ## Know where this stops
 
 A repository-grounded threat model cannot see live configuration, console edits, operational access, or data that exists only at runtime. Large repositories need bounded reviews by service or context. Citations become stale after routing, authentication, infrastructure, or tool definitions change.

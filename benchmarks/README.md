@@ -50,7 +50,7 @@ python3 benchmarks/run_spec_benchmark.py \
   --output benchmarks/results/spec-to-verified-code/2026-12-29
 
 python3 benchmarks/run_senior_benchmark.py \
-  --output benchmarks/results/senior-mode/2026-12-29
+  --output benchmarks/results/senior-mode/2026-12-29-v2
 
 python3 benchmarks/build_comparison.py \
   --date 2026-12-29 \

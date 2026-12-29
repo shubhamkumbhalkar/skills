@@ -196,7 +196,16 @@ Use this on code you did not write, including code from another agent.
 
 
 Senior Mode review. Do not rewrite the code yet. Read it as the engineer who
-will be paged for it. Produce:
+will be paged for it.
+
+Use the exact headings `CHANGE`, `TIER`, `FAILURE MODES`, `DECISIONS`,
+`VERIFIED`, and `NOT DONE`. Every observed code claim must carry a literal
+repository-relative citation in `path/to/file.ext:line` or
+`path/to/file.ext:start-end` form. A prose reference such as "line 7" is not a
+citation. Cite the smallest range that supports the claim, and do not cite a
+line you did not read.
+
+Produce:
   1. The failure modes this code does not handle, worst first, each with the
      file and line where it breaks.
   2. Every network or storage call with no timeout, every unbounded retry,
