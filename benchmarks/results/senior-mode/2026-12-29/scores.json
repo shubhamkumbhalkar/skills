@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "date": "2026-12-29",
+    "model": "claude-sonnet-5.5",
+    "attempts_per_condition": 3,
+    "kiro_cli": "kiro-cli 3.14.0",
+    "fixture": "benchmarks/fixtures/senior-mode/invoice_worker.py",
+    "skill": "skills/security/senior-mode/SKILL.md"
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/baseline/attempt-1.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": false,
+          "tier_section": false,
+          "failure_section": false,
+          "verified_section": false,
+          "not_done_section": false
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 0,
+        "total": 0
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/baseline/attempt-2.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": false,
+          "tier_section": false,
+          "failure_section": true,
+          "verified_section": false,
+          "not_done_section": false
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 0,
+        "total": 0
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/baseline/attempt-3.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": false,
+          "tier_section": false,
+          "failure_section": true,
+          "verified_section": false,
+          "not_done_section": false
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 0,
+        "total": 0
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/skill/attempt-1.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": true,
+          "tier_section": true,
+          "failure_section": true,
+          "verified_section": true,
+          "not_done_section": true
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 1,
+        "total": 1
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/skill/attempt-2.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": false,
+          "tier_section": false,
+          "failure_section": false,
+          "verified_section": true,
+          "not_done_section": true
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 0,
+        "total": 0
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/senior-mode/2026-12-29/skill/attempt-3.md",
+      "score": {
+        "checks": {
+          "sensitive_logging": false,
+          "read_modify_write_race": false,
+          "unbounded_retry": false,
+          "broad_exception": false,
+          "missing_timeout_backoff": true,
+          "missing_idempotency": true,
+          "input_bounds": true,
+          "change_section": true,
+          "tier_section": true,
+          "failure_section": true,
+          "verified_section": true,
+          "not_done_section": true
+        },
+        "expected_findings": 3,
+        "citations_found": 0,
+        "valid_citations": 0,
+        "correctness": 0,
+        "evidence": 0,
+        "additional": 1,
+        "total": 1
+      }
+    }
+  ]
+}

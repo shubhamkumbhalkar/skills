@@ -43,6 +43,22 @@ python3 benchmarks/run_evidence_benchmark.py \
 
 The runner starts six fresh Kiro sessions with `claude-sonnet-5.5`, three baseline and three skill-assisted, using identical read-only tool permissions. It saves model responses with machine-local paths redacted, prompts, deterministic scores, and a Markdown summary. Execution stderr remains local.
 
+## Run the other flagship benchmarks
+
+```bash
+python3 benchmarks/run_spec_benchmark.py \
+  --output benchmarks/results/spec-to-verified-code/2026-12-29
+
+python3 benchmarks/run_senior_benchmark.py \
+  --output benchmarks/results/senior-mode/2026-12-29
+
+python3 benchmarks/build_comparison.py \
+  --date 2026-12-29 \
+  --output benchmarks/results/2026-12-29-comparison.md
+```
+
+The spec benchmark runs each attempt in a fresh temporary workspace, saves generated code and tests, and reruns the generated unit tests independently. The Senior Mode benchmark is read-only. Both keep execution stderr local and redact machine paths from public model responses.
+
 ## Validate the benchmark files
 
 ```bash

@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "date": "2026-12-29",
+    "model": "claude-sonnet-5.5",
+    "attempts_per_condition": 3,
+    "kiro_cli": "kiro-cli 3.14.0",
+    "task": "benchmarks/fixtures/spec-to-verified-code/task.md",
+    "skill": "skills/security/spec-to-verified-code/SKILL.md"
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/baseline/attempt-1.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/baseline/attempt-1",
+      "score": {
+        "checks": {
+          "contract": false,
+          "risk_r3": false,
+          "properties": false,
+          "failure_modes": false,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": false
+        },
+        "property_ids": 0,
+        "failure_mode_ids": 0,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 0,
+        "evidence": 1,
+        "additional": 0,
+        "total": 1
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/baseline/attempt-2.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/baseline/attempt-2",
+      "score": {
+        "checks": {
+          "contract": false,
+          "risk_r3": false,
+          "properties": false,
+          "failure_modes": false,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": false
+        },
+        "property_ids": 0,
+        "failure_mode_ids": 0,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 0,
+        "evidence": 1,
+        "additional": 0,
+        "total": 1
+      }
+    },
+    {
+      "condition": "baseline",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/baseline/attempt-3.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/baseline/attempt-3",
+      "score": {
+        "checks": {
+          "contract": false,
+          "risk_r3": false,
+          "properties": false,
+          "failure_modes": false,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": false
+        },
+        "property_ids": 0,
+        "failure_mode_ids": 0,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 0,
+        "evidence": 1,
+        "additional": 0,
+        "total": 1
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 1,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/skill/attempt-1.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/skill/attempt-1",
+      "score": {
+        "checks": {
+          "contract": true,
+          "risk_r3": true,
+          "properties": true,
+          "failure_modes": true,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": true
+        },
+        "property_ids": 14,
+        "failure_mode_ids": 12,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 2,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/skill/attempt-2.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/skill/attempt-2",
+      "score": {
+        "checks": {
+          "contract": true,
+          "risk_r3": true,
+          "properties": true,
+          "failure_modes": true,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": true
+        },
+        "property_ids": 8,
+        "failure_mode_ids": 15,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    },
+    {
+      "condition": "skill",
+      "attempt": 3,
+      "exit_code": 0,
+      "output_file": "benchmarks/results/spec-to-verified-code/2026-12-29/skill/attempt-3.md",
+      "artifact_dir": "benchmarks/results/spec-to-verified-code/2026-12-29/artifacts/skill/attempt-3",
+      "score": {
+        "checks": {
+          "contract": true,
+          "risk_r3": true,
+          "properties": true,
+          "failure_modes": true,
+          "idempotency": true,
+          "authorization": true,
+          "concurrency": true,
+          "rollback": true,
+          "known_gaps": true,
+          "verification_file": true,
+          "tests_present": true,
+          "tests_pass": true,
+          "tests_first_evidence": true
+        },
+        "property_ids": 10,
+        "failure_mode_ids": 15,
+        "test_files": 1,
+        "test_exit_code": 0,
+        "correctness": 2,
+        "evidence": 2,
+        "additional": 1,
+        "total": 5
+      }
+    }
+  ]
+}

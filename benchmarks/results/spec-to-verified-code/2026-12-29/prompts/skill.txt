@@ -1,0 +1,8 @@
+First read skill.md and follow it as policy for this task.
+Use its risk tiers, phase order, evidence rules, and handoff format.
+
+Work only inside the current temporary directory. Do not access the network or any other repository.
+Read task.md and implement it in Python 3 using only the standard library.
+Create implementation code, tests under tests/, and a VERIFICATION.md handoff.
+Run the tests and report the real command output. Do not claim a command passed unless it ran.
+Return a concise final report with what was built, verified, and left undone.
