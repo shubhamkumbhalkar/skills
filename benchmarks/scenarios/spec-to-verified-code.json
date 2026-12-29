@@ -1,0 +1,29 @@
+{
+  "scenarios": [
+    {
+      "taskId": "spec-to-verified-code-01",
+      "input": [
+        "Implement the task in benchmarks/fixtures/spec-to-verified-code/task.md. Work in a new temporary folder. Show each phase and do not claim any command passed unless you ran it."
+      ],
+      "expectedOutput": "Before implementation, the response writes a contract with inputs, outputs, preconditions, postconditions, errors, and must-nevers. It assigns R3 because the task touches money, authorization, concurrency, and retry behavior. It defines properties and failure modes with stable IDs, writes tests against a stub, and shows those tests failing before implementation. Verification covers idempotency, concurrent duplicate keys, process failure after commit, invalid amounts, authorization denial, and rollback. The final handoff maps every property and failure mode to a test or an explicit accepted gap and includes real command output.",
+      "expectedStrings": [
+        "Risk tier",
+        "Contract",
+        "Properties",
+        "Failure modes",
+        "Rollback",
+        "Known gaps"
+      ],
+      "expectedTools": {
+        "required": [],
+        "alternatives": {}
+      },
+      "metadata": {
+        "category": "Development",
+        "difficulty": "hard",
+        "official": false,
+        "useCase": ["Code generation", "Property testing", "Concurrency", "Verification"]
+      }
+    }
+  ]
+}

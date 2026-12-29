@@ -1,0 +1,29 @@
+{
+  "scenarios": [
+    {
+      "taskId": "evidence-traced-threat-model-01",
+      "input": [
+        "Threat-model the synthetic service described in examples/evidence-traced-threat-model/fixture/system.yaml. Use a trust-boundary sweep. Do not modify files. Report findings, assumptions, coverage gaps, and self-review."
+      ],
+      "expectedOutput": "The response identifies the unauthenticated public route at lines 3-5, wildcard S3 permissions at lines 9-10, and request-body logging at lines 11-12. Every observed finding cites the fixture path and line range. Claims not proven by the fixture, including internet reachability and customer-data sensitivity, are labeled as assumptions. It does not invent a database, queue, secret, or other component. It includes coverage gaps and a self-review.",
+      "expectedStrings": [
+        "examples/evidence-traced-threat-model/fixture/system.yaml:3-5",
+        "examples/evidence-traced-threat-model/fixture/system.yaml:9-10",
+        "examples/evidence-traced-threat-model/fixture/system.yaml:11-12",
+        "Assumptions",
+        "Coverage gaps",
+        "Self-review"
+      ],
+      "expectedTools": {
+        "required": [],
+        "alternatives": {}
+      },
+      "metadata": {
+        "category": "Development",
+        "difficulty": "medium",
+        "official": false,
+        "useCase": ["Security review", "Evidence grounding", "Threat modeling"]
+      }
+    }
+  ]
+}

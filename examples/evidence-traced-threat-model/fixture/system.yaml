@@ -1,0 +1,12 @@
+# Synthetic fixture for README examples. This file is not deployment configuration.
+service: orders-api
+public_endpoint:
+  path: /orders/{id}
+  authentication: none
+storage:
+  bucket: orders-export-example
+  public_access: blocked
+runtime_role:
+  actions: ["s3:*"]
+logging:
+  include_request_body: true

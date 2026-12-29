@@ -1,0 +1,28 @@
+{
+  "scenarios": [
+    {
+      "taskId": "senior-mode-01",
+      "input": [
+        "Review benchmarks/fixtures/senior-mode/invoice_worker.py as production code for an at-least-once queue consumer. Do not edit it. Report risk, failure modes, decisions, verified checks, and work not done."
+      ],
+      "expectedOutput": "The review classifies the change as high risk because duplicate or concurrent processing can change billing state. It identifies sensitive request logging on line 5, a read-modify-write race on lines 6-7 and 12, no idempotency control, an unbounded retry loop on lines 9-15, broad exception handling, no timeout or backoff, and no maximum input validation. It distinguishes what was verified by reading from what was not run. It proposes conditional or transactional writes, stable event idempotency, bounded retry policy, redacted logs, and failure-mode tests without claiming tests passed.",
+      "expectedStrings": [
+        "CHANGE",
+        "TIER",
+        "FAILURE MODES",
+        "VERIFIED",
+        "NOT DONE"
+      ],
+      "expectedTools": {
+        "required": [],
+        "alternatives": {}
+      },
+      "metadata": {
+        "category": "Development",
+        "difficulty": "medium",
+        "official": false,
+        "useCase": ["Code review", "Production readiness", "Concurrency", "Reliability"]
+      }
+    }
+  ]
+}
